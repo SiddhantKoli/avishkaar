@@ -1,10 +1,25 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { Loader2 } from 'lucide-react';
 import { ReportView } from '@/components/report-view';
 import type { Report } from '@/lib/schemas/report';
+
+function getStoredReportSnapshot(id: string): Report | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const stored =
+      sessionStorage.getItem(`finsight_report_${id}`) ||
+      localStorage.getItem(`finsight_report_${id}`);
+    if (stored) return JSON.parse(stored) as Report;
+  } catch {}
+  return null;
+}
+
+function subscribeStorage(callback: () => void): () => void {
+  window.addEventListener('storage', callback);
+  return () => window.removeEventListener('storage', callback);
+}
 
 export function ResultResolver({
   id,
@@ -13,44 +28,16 @@ export function ResultResolver({
   id: string;
   serverReport: Report | null;
 }) {
-  const [report, setReport] = useState<Report | null>(serverReport);
-  const [isChecking, setIsChecking] = useState<boolean>(!serverReport);
+  const clientReport = useSyncExternalStore(
+    subscribeStorage,
+    () => getStoredReportSnapshot(id),
+    () => null
+  );
 
-  useEffect(() => {
-    if (serverReport) {
-      setReport(serverReport);
-      setIsChecking(false);
-      return;
-    }
-
-    try {
-      const stored =
-        sessionStorage.getItem(`finsight_report_${id}`) ||
-        localStorage.getItem(`finsight_report_${id}`);
-
-      if (stored) {
-        const parsed = JSON.parse(stored) as Report;
-        setReport(parsed);
-      }
-    } catch (err) {
-      console.warn('Failed to resolve report from browser storage:', err);
-    } finally {
-      setIsChecking(false);
-    }
-  }, [id, serverReport]);
+  const report = serverReport ?? clientReport;
 
   if (report) {
     return <ReportView report={report} />;
-  }
-
-  if (isChecking) {
-    return (
-      <div className="container-page py-24 max-w-3xl flex flex-col items-center justify-center text-center">
-        <Loader2 className="h-8 w-8 animate-spin text-teal mb-4" />
-        <h2 className="text-xl font-semibold text-navy">Retrieving your analysis report…</h2>
-        <p className="mt-2 text-sm text-muted">Checking secure session cache.</p>
-      </div>
-    );
   }
 
   return (
