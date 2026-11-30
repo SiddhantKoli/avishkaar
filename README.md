@@ -3,6 +3,7 @@
 FIN-SIGHT is a local educational web app for examining financial posts. It highlights claims and wording that deserve a closer look, then points to official places for manual checks. It does not provide investment advice or a real/fake verdict.
 
 The interface follows the visitor's system light or dark appearance setting automatically.
+The landing crowd uses [Open Peeps](https://openpeeps.com/) illustrations by Pablo Stanley (CC0), stored locally in `public/peeps`. Its motion stops when the visitor requests reduced motion.
 
 ## Run locally
 
