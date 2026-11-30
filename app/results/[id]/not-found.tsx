@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function ReportNotFound() { return <div className="container-page py-24 max-w-3xl"><h1 className="display text-5xl text-navy">Report unavailable.</h1><p className="mt-5 text-muted leading-7">Reports are kept in server memory for about 30 minutes and disappear when the server restarts. Run the check again to create a new report.</p><Link className="btn btn-primary mt-8" href="/check">Start a new check</Link></div>; }
