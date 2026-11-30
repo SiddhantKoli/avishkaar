@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { SearchCheck } from 'lucide-react';
+import Image from 'next/image';
 import './globals.css';
 
 export const metadata: Metadata = { title: 'FIN-SIGHT | Check financial claims', description: 'An educational tool for examining financial posts and checking what can be verified.' };
@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'FIN-SIGHT | Check financial claims',
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body className="min-h-screen flex flex-col">
     <header className="border-b border-line bg-surface"><div className="container-page flex min-h-18 items-center justify-between gap-4">
-      <Link href="/" className="flex items-center gap-2 font-bold tracking-[-.03em] text-navy text-xl" aria-label="FIN-SIGHT home"><SearchCheck size={26} strokeWidth={2.3}/><span>FIN-SIGHT</span></Link>
+      <Link href="/" className="brand-lockup flex items-center gap-2 text-navy" aria-label="FIN-SIGHT home"><Image src="/fin-sight-mark.svg" alt="" width={36} height={36} priority/><span>FIN-SIGHT</span></Link>
       <nav aria-label="Main navigation" className="flex items-center gap-4 sm:gap-7 text-sm font-semibold text-navy"><Link className="hover:underline" href="/check">Check content</Link><Link className="hover:underline" href="/about">About</Link></nav>
     </div></header>
     <main className="flex-1">{children}</main>
