@@ -5,13 +5,25 @@ import Link from 'next/link';
 import { ReportView } from '@/components/report-view';
 import type { Report } from '@/lib/schemas/report';
 
+const memoryCache = new Map<string, { raw: string; report: Report }>();
+
 function getStoredReportSnapshot(id: string): Report | null {
   if (typeof window === 'undefined') return null;
   try {
-    const stored =
+    const raw =
       sessionStorage.getItem(`finsight_report_${id}`) ||
       localStorage.getItem(`finsight_report_${id}`);
-    if (stored) return JSON.parse(stored) as Report;
+
+    if (!raw) return null;
+
+    const cached = memoryCache.get(id);
+    if (cached && cached.raw === raw) {
+      return cached.report;
+    }
+
+    const report = JSON.parse(raw) as Report;
+    memoryCache.set(id, { raw, report });
+    return report;
   } catch {}
   return null;
 }
