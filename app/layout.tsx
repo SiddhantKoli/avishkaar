@@ -7,11 +7,11 @@ export const metadata: Metadata = { title: 'FIN-SIGHT | Check financial claims',
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body className="min-h-screen flex flex-col">
-    <header className="border-b border-line bg-surface"><div className="container-page flex min-h-18 items-center justify-between gap-4">
+    <header className="site-header border-b border-line bg-surface"><div className="container-page flex min-h-18 items-center justify-between gap-4">
       <Link href="/" className="brand-lockup flex items-center gap-2 text-navy" aria-label="FIN-SIGHT home"><Image src="/fin-sight-mark.svg" alt="" width={36} height={36} priority/><span>FIN-SIGHT</span></Link>
       <nav aria-label="Main navigation" className="flex items-center gap-4 sm:gap-7 text-sm font-semibold text-navy"><Link className="hover:underline" href="/check">Check content</Link><Link className="hover:underline" href="/about">About</Link></nav>
     </div></header>
     <main className="flex-1">{children}</main>
-    <footer className="border-t border-line bg-surface"><div className="container-page py-7 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start text-sm text-muted"><p className="max-w-2xl">FIN-SIGHT is for financial education. It does not provide investment advice, certify a post as safe, or protect against loss.</p><div className="flex gap-5"><Link href="/about" className="underline underline-offset-4">How it works</Link><Link href="/check" className="underline underline-offset-4">Check a post</Link></div></div></footer>
+    <footer className="site-footer border-t"><div className="container-page py-7 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start text-sm"><p className="max-w-2xl">FIN-SIGHT is for financial education. It does not provide investment advice, certify a post as safe, or protect against loss.</p><div className="flex gap-5"><Link href="/about" className="underline underline-offset-4">How it works</Link><Link href="/check" className="underline underline-offset-4">Check a post</Link></div></div></footer>
   </body></html>;
 }
