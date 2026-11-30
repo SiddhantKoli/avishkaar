@@ -1,17 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import type { Report } from '@/lib/schemas/report';
 
 const ttlMs = 30 * 60 * 1000;
-const reportsDir = path.join(process.cwd(), '.next', 'cache', 'reports');
+// Use os.tmpdir() which is always writable across local dev and Vercel serverless (/tmp)
+const reportsDir = path.join(os.tmpdir(), 'finsight-reports');
 
-// Ensure reports directory exists
 try {
   if (!fs.existsSync(reportsDir)) {
     fs.mkdirSync(reportsDir, { recursive: true });
   }
 } catch {
-  // Ignore filesystem error during static builds
+  // Ignore filesystem errors in restricted environments
 }
 
 const globalStore = globalThis as typeof globalThis & {
@@ -24,12 +25,14 @@ export function saveReport(report: Report): void {
   const expires = Date.now() + ttlMs;
 
   // 1. In-memory save
-  for (const [id, item] of reports) {
-    if (item.expires < Date.now()) reports.delete(id);
-  }
-  reports.set(report.id, { report, expires });
+  try {
+    for (const [id, item] of reports) {
+      if (item.expires < Date.now()) reports.delete(id);
+    }
+    reports.set(report.id, { report, expires });
+  } catch {}
 
-  // 2. Persistent disk save (survives Next.js multi-process workers and dev server restarts)
+  // 2. Persistent /tmp disk save (writable in Vercel lambda containers)
   try {
     if (!fs.existsSync(reportsDir)) {
       fs.mkdirSync(reportsDir, { recursive: true });
@@ -37,7 +40,7 @@ export function saveReport(report: Report): void {
     const filePath = path.join(reportsDir, `${report.id}.json`);
     fs.writeFileSync(filePath, JSON.stringify({ report, expires }), 'utf-8');
   } catch (err) {
-    console.warn('Failed to persist report to disk cache:', err);
+    console.warn('Failed to persist report to /tmp disk cache:', err);
   }
 }
 
@@ -52,7 +55,7 @@ export function getReport(id: string): Report | null {
     return item.report;
   }
 
-  // 2. Check persistent disk cache (for cross-worker access in Next.js)
+  // 2. Check persistent /tmp disk cache
   try {
     const filePath = path.join(reportsDir, `${id}.json`);
     if (fs.existsSync(filePath)) {
@@ -64,12 +67,11 @@ export function getReport(id: string): Report | null {
         } catch {}
         return null;
       }
-      // Re-populate in-memory cache
       reports.set(id, data);
       return data.report;
     }
   } catch (err) {
-    console.warn('Failed to read report from disk cache:', err);
+    console.warn('Failed to read report from /tmp disk cache:', err);
   }
 
   return null;

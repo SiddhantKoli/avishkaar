@@ -71,7 +71,7 @@ export async function POST(request: Request) {
     });
 
     saveReport(report);
-    return NextResponse.json({ id: report.id, demo });
+    return NextResponse.json({ id: report.id, demo, report });
   } catch (error) {
     const message =
       error instanceof z.ZodError

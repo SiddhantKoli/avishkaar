@@ -41,8 +41,14 @@ export function CheckForm() {
     setLoading(true); setStage(0);
     try {
       const response = await fetch('/api/analyze', { method: 'POST', body: form });
-      const data: { id?: string; error?: string } = await response.json();
+      const data: { id?: string; error?: string; report?: unknown } = await response.json();
       if (!response.ok || !data.id) throw new Error(data.error || 'The report could not be built. Try again.');
+      if (data.report) {
+        try {
+          sessionStorage.setItem(`finsight_report_${data.id}`, JSON.stringify(data.report));
+          localStorage.setItem(`finsight_report_${data.id}`, JSON.stringify(data.report));
+        } catch {}
+      }
       router.push(`/results/${encodeURIComponent(data.id)}`);
     } catch (caught) { setError(caught instanceof Error ? caught.message : 'The report could not be built. Try again.'); setLoading(false); }
   }
