@@ -1,0 +1,32 @@
+{
+  "id": "rbi-digital-lending-guidelines",
+  "title": "RBI Master Direction on Digital Lending (DLGs 2022/2023)",
+  "shortTitle": "RBI Digital Lending Guidelines",
+  "authority": "RBI",
+  "authorityFull": "Reserve Bank of India",
+  "category": "Digital Lending & Online Loans",
+  "officialUrl": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx",
+  "summary": "Mandatory directives for digital lending applications (DLAs) and Lending Service Providers (LSPs). All disbursements and repayments must occur strictly between bank accounts of borrower and Regulated Entity (RE), with zero pass-through to personal accounts or third parties.",
+  "provisions": [
+    {
+      "section": "Clause 3.1 & 3.2",
+      "heading": "Direct Account-to-Account Disbursement and Collection",
+      "content": "All loan disbursements and repayments must be executed directly between the bank account of the borrower and the Regulated Entity (Bank/registered NBFC) without any pass-through or pool account of any LSP or third party. Soliciting payments to personal UPI IDs or intermediary accounts is strictly prohibited.",
+      "triggers": ["personal upi", "send fee", "processing fee first", "upfront payment", "upi transfer", "telegram admin upi"]
+    },
+    {
+      "section": "Clause 4.1",
+      "heading": "Mandatory Disclosure of Registered RE & Key Fact Statement (KFS)",
+      "content": "Every digital lending app must disclose prominently the name of the registered bank or NBFC backing the loan, provide a Key Fact Statement (KFS) including Annual Percentage Rate (APR), and provide a look-up link to the RBI list of registered lenders.",
+      "triggers": ["instant loan", "no cibil loan", "emergency loan without documents", "instant approval"]
+    },
+    {
+      "section": "Clause 5.3",
+      "heading": "Prohibition of Harassment and Unfair Collection Practices",
+      "content": "Lenders and collection agents are strictly barred from accessing borrower contacts, social media, gallery photos, and from making threatening calls, harassment, or contact outside RBI permitted hours (8:00 AM to 7:00 PM).",
+      "triggers": ["loan app", "instant cash", "whatsapp loan"]
+    }
+  ],
+  "riskPenaltyScore": 30,
+  "guidance": "Legitimate RBI-registered lenders NEVER ask for upfront processing fees via personal UPI IDs or Telegram before releasing a loan."
+}

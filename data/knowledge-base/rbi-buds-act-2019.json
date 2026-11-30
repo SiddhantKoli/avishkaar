@@ -1,0 +1,38 @@
+{
+  "id": "rbi-buds-act-2019",
+  "title": "Banning of Unregulated Deposit Schemes Act, 2019 (BUDS Act)",
+  "shortTitle": "BUDS Act 2019",
+  "authority": "RBI",
+  "authorityFull": "Reserve Bank of India & Central Government of India",
+  "category": "Deposit Taking & Assured Returns",
+  "officialUrl": "https://sachet.rbi.org.in/",
+  "summary": "Parliamentary Act strictly prohibiting any entity from soliciting, promoting, or accepting unregulated deposits or promising assured/guaranteed financial returns on public funds without statutory registration.",
+  "provisions": [
+    {
+      "section": "Section 3",
+      "heading": "Absolute Ban on Unregulated Deposit Schemes",
+      "content": "No deposit taker shall promote, operate, issue any advertisement soliciting participation or enrolment in or accept deposits in an Unregulated Deposit Scheme. Any scheme promising guaranteed or assured returns on investment without regulatory backing constitutes an illegal deposit.",
+      "triggers": ["guaranteed returns", "assured returns", "fixed profit", "double your money", "triple your money", "monthly returns", "daily returns", "risk free returns"]
+    },
+    {
+      "section": "Section 4",
+      "heading": "Fraudulent Default in Regulated Schemes",
+      "content": "No deposit taker holding public deposits shall commit default in repayment of such deposits or in rendering any specified service promised upon payment.",
+      "triggers": ["deposit", "fixed return scheme", "pool money", "collective fund"]
+    },
+    {
+      "section": "Section 5",
+      "heading": "Prohibition of False or Misleading Advertisements",
+      "content": "No person, by whatever name called, shall knowingly make or cause to be made any statement, promise or forecast which is false, deceptive or misleading in material facts to induce another person to invest in an unregulated deposit scheme.",
+      "triggers": ["guaranteed", "zero risk", "safe investment", "100% safe", "instant profit"]
+    },
+    {
+      "section": "Sections 21 & 22",
+      "heading": "Criminal Penalties and Forfeiture of Assets",
+      "content": "Operating or advertising an unregulated deposit scheme is a cognizable criminal offense punishable with rigorous imprisonment from two to ten years and fine from ₹5 Lakhs to ₹50 Lakhs, with attachment of personal properties.",
+      "triggers": ["joining fee", "send money to upi", "exclusive club", "telegram investment group"]
+    }
+  ],
+  "riskPenaltyScore": 35,
+  "guidance": "Guaranteed or fixed return promises on non-sovereign/non-bank instruments are illegal in India under the BUDS Act. Never deposit money with promoters offering guaranteed percentage yields."
+}

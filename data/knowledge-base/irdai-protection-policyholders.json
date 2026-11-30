@@ -1,0 +1,26 @@
+{
+  "id": "irdai-protection-policyholders",
+  "title": "IRDAI (Protection of Policyholders' Interests) Regulations & Advisories",
+  "shortTitle": "IRDAI Policyholder Protection",
+  "authority": "IRDAI",
+  "authorityFull": "Insurance Regulatory and Development Authority of India",
+  "category": "Insurance Advisory & Mis-Selling",
+  "officialUrl": "https://policyholder.gov.in/",
+  "summary": "Regulations strictly prohibiting the mis-selling of insurance policies, deceptive promises of bonus payments, or selling life insurance as guaranteed high-yield short-term investment deposits.",
+  "provisions": [
+    {
+      "section": "Regulation 12",
+      "heading": "Prohibition of Misleading Representations and Bonus Offers",
+      "content": "No insurer, agent, or intermediary shall make misleading representations about bonuses, surrender values, or market returns. Fictitious calls offering bonus loans or guaranteed lump sum payouts on surrendered policies are fraudulent.",
+      "triggers": ["insurance bonus", "guaranteed bonus", "policy returns", "insurance fd", "double bonus"]
+    },
+    {
+      "section": "Regulation 8",
+      "heading": "Mandatory Disclosure of Intermediary License",
+      "content": "Every insurance agent or broker must furnish their IRDAI license number and provide the insurer's official benefit illustration before soliciting policies.",
+      "triggers": ["insurance plan", "lic scheme", "life cover return"]
+    }
+  ],
+  "riskPenaltyScore": 25,
+  "guidance": "Insurance is a risk-protection product, not a quick-wealth scheme. Never surrender policies or pay fees based on unsolicited phone calls or posts promising bonuses."
+}

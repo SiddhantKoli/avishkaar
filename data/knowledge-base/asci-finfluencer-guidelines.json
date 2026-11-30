@@ -1,0 +1,26 @@
+{
+  "id": "asci-finfluencer-guidelines",
+  "title": "ASCI Guidelines for Influencer Advertising & Financial Influencers (2023)",
+  "shortTitle": "ASCI Finfluencer Guidelines",
+  "authority": "Consumer Protection / Law",
+  "authorityFull": "Advertising Standards Council of India (ASCI)",
+  "category": "Influencer Standards & Disclosures",
+  "officialUrl": "https://ascionline.in/",
+  "summary": "Mandatory industry standards for financial influencers (finfluencers) discussing banking, stock advice, crypto, loans, or insurance on social media platforms.",
+  "provisions": [
+    {
+      "section": "Clause 2(a)",
+      "heading": "Mandatory Display of Qualifications & Registration",
+      "content": "All financial influencers offering investment advice must prominently display their qualifications (CA, CFA, NISM certifications) and SEBI/IRDAI registration number in all reels, posts, and bios.",
+      "triggers": ["finfluencer", "finance tips", "wealth coach", "stock influencer"]
+    },
+    {
+      "section": "Clause 2(b)",
+      "heading": "Superimposed Disclaimers on Video and Audio Content",
+      "content": "Disclaimers cannot be buried at the end of long descriptions. Risk disclosures must appear as superimposed legible text on the screen for at least 6 seconds or be read aloud.",
+      "triggers": ["reels", "shorts", "youtube video"]
+    }
+  ],
+  "riskPenaltyScore": 15,
+  "guidance": "Finfluencers without visible professional credentials or registration numbers should be treated with extreme skepticism."
+}

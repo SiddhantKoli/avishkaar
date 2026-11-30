@@ -1,0 +1,32 @@
+{
+  "id": "sebi-advertising-code",
+  "title": "SEBI Advertisement Code for Intermediaries & Investment Advisers",
+  "shortTitle": "SEBI Advertisement Code",
+  "authority": "SEBI",
+  "authorityFull": "Securities and Exchange Board of India",
+  "category": "Advertising Rules & Prohibited Terms",
+  "officialUrl": "https://www.sebi.gov.in/",
+  "summary": "Strict regulations governing all public announcements, advertisements, social media posts, and videos by market participants. Prohibits misleading statements, superlative claims, and mandates prominent risk disclaimers.",
+  "provisions": [
+    {
+      "section": "Code Item 3(a)",
+      "heading": "Prohibition of Superlative & Misleading Claims",
+      "content": "Advertisements shall not contain statements that are false, misleading, or deceptive. Words such as 'guaranteed', 'assured', 'risk-free', 'zero loss', 'best in India', 'secret formula', or 'foolproof' are strictly prohibited in financial marketing.",
+      "triggers": ["guaranteed", "assured", "zero risk", "risk-free", "can't lose", "secret formula", "100% winning"]
+    },
+    {
+      "section": "Code Item 3(d)",
+      "heading": "Mandatory Standard Risk Disclaimer",
+      "content": "Every communication recommending securities must carry the mandatory disclosure: 'Investments in securities market are subject to market risks. Read all scheme related documents carefully before investing.' Omission of this disclosure is a regulatory violation.",
+      "triggers": ["invest", "returns", "profit", "stock", "crypto"]
+    },
+    {
+      "section": "Code Item 4",
+      "heading": "Display of SEBI Registration Details",
+      "content": "All official communications must display the registered name, registered office address, SEBI registration number, and logo. Absence of these details indicates an unregistered promotional post.",
+      "triggers": ["registration number", "ina", "inh", "registered with sebi"]
+    }
+  ],
+  "riskPenaltyScore": 25,
+  "guidance": "Any social media post promising 'risk-free' stock trading or omitting standard market risk warnings violates the SEBI Advertisement Code."
+}

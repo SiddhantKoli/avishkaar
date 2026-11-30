@@ -1,0 +1,26 @@
+{
+  "id": "sebi-pfutp-regulations-2003",
+  "title": "SEBI (Prohibition of Fraudulent and Unfair Trade Practices) Regulations, 2003 (PFUTP)",
+  "shortTitle": "SEBI PFUTP Regulations",
+  "authority": "SEBI",
+  "authorityFull": "Securities and Exchange Board of India",
+  "category": "Market Manipulation & Social Media Scams",
+  "officialUrl": "https://www.sebi.gov.in/legal/regulations/sep-2003/securities-and-exchange-board-of-india-prohibition-of-fraudulent-and-unfair-trade-practices-relating-to-securities-market-regulations-2003_4522.html",
+  "summary": "Prohibits fraudulent, deceptive, manipulative transactions and pump-and-dump operations executed through social media channels like Telegram, WhatsApp, and YouTube.",
+  "provisions": [
+    {
+      "section": "Regulation 4(1) & 4(2)(k)",
+      "heading": "Dissemination of False Information & Pump-and-Dump",
+      "content": "No person shall disseminate any information or statement which to their knowledge is false or misleading, which is likely to induce the purchase or sale of securities. Orchestrating bulk buying of micro-cap or penny stocks through viral social media posts is illegal market manipulation.",
+      "triggers": ["multibagger penny stock", "buy before 10 am", "circuit stock", "operator call", "rocket stock", "insider news"]
+    },
+    {
+      "section": "Regulation 4(2)(r)",
+      "heading": "Fabricated P&L Screenshots & Fake Profit Proofs",
+      "content": "Displaying fabricated profit and loss (P&L) screenshots, doctored broker statements, or rented luxury items to mislead retail investors into paying for trading advice or investment schemes constitutes securities fraud under PFUTP.",
+      "triggers": ["my profit today", "made 5 lakhs in 10 minutes", "see my mtm profit", "screenshot of profit"]
+    }
+  ],
+  "riskPenaltyScore": 35,
+  "guidance": "Social media posts showcasing massive green P&L screenshots and urging followers to buy specific penny stocks are classic pump-and-dump indicators regulated under SEBI PFUTP."
+}

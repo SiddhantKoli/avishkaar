@@ -1,0 +1,32 @@
+{
+  "id": "sebi-investment-advisers-regulations",
+  "title": "SEBI (Investment Advisers) Regulations, 2013 & 2020 Amendments",
+  "shortTitle": "SEBI Investment Advisers Regulations",
+  "authority": "SEBI",
+  "authorityFull": "Securities and Exchange Board of India",
+  "category": "Investment Advisory & Stock Tips",
+  "officialUrl": "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognised=yes",
+  "summary": "Comprehensive regulatory code mandating that any individual or entity giving investment advice, buy/sell stock calls, target prices, or portfolio management on social media must hold a SEBI Registration Certificate (INA number).",
+  "provisions": [
+    {
+      "section": "Regulation 3(1)",
+      "heading": "Mandatory Registration for Financial & Stock Advice",
+      "content": "No person shall act or hold themselves out as an investment adviser without obtaining a certificate of registration from SEBI. Providing trading calls, options strategies, or mutual fund portfolio advice on Instagram, YouTube, Telegram, or WhatsApp without a valid INA number is an illegal market offense.",
+      "triggers": ["stock tip", "trading call", "buy now", "target price", "bank nifty", "nifty call", "option strategy", "crypto tip", "multibagger"]
+    },
+    {
+      "section": "Regulation 15A & 19",
+      "heading": "Prohibition of Cash / Personal UPI Fees & Assured Returns",
+      "content": "Investment advisers cannot receive fees in cash or unmonitored personal accounts. All fees must flow through official banking channels. Advisers are strictly barred from guaranteeing or assuring any specific rate of return to clients.",
+      "triggers": ["personal upi", "pay to my upi", "gpay", "phonepe", "guaranteed profit", "sure shot", "jackpot call", "accuracy 95%"]
+    },
+    {
+      "section": "Regulation 13 & Code of Conduct",
+      "heading": "Mandatory Qualification, Net Worth & Client Risk Profiling",
+      "content": "Advisers must complete NISM certifications, maintain net worth, conduct suitability checks, and present transparent risk disclaimers before offering advice.",
+      "triggers": ["vip channel", "premium channel", "paid group", "trading masterclass"]
+    }
+  ],
+  "riskPenaltyScore": 35,
+  "guidance": "Never pay advisory or subscription fees to an individual's personal UPI ID for stock/crypto tips. Always verify their SEBI INA registration on sebi.gov.in."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "rbi-nbfc-public-deposits",
+  "title": "RBI Master Direction – Acceptance of Public Deposits by NBFCs",
+  "shortTitle": "RBI NBFC Public Deposits Direction",
+  "authority": "RBI",
+  "authorityFull": "Reserve Bank of India",
+  "category": "NBFC & Public Deposit Regulations",
+  "officialUrl": "https://rbi.org.in/Scripts/BS_NBFCList.aspx",
+  "summary": "Regulations governing deposit-taking non-banking financial institutions. Prohibits non-deposit taking NBFCs (NBFC-ND) and unregistered private companies/individuals from soliciting public funds or offering interest above RBI ceiling.",
+  "provisions": [
+    {
+      "section": "Section 45-IA, RBI Act 1934",
+      "heading": "Requirement of Registration & Specific Deposit License",
+      "content": "No non-banking financial institution shall accept deposits without obtaining a Certificate of Registration from the RBI and specific authorization to accept public deposits (NBFC-D). Over 98% of registered NBFCs are non-deposit accepting and cannot invite public deposits.",
+      "triggers": ["nbfc", "deposit", "fixed deposit", "higher return than bank", "loan company"]
+    },
+    {
+      "section": "Interest Ceiling & Brokerage Rules",
+      "heading": "Ceiling on Interest Rates & Ban on Direct Promoters Incentives",
+      "content": "NBFCs authorized to take deposits are capped at maximum interest rates benchmarked by the RBI (never above ~12.5% p.a.). Promising 20%, 30%, or monthly double returns is an immediate indicator of illegal deposit taking.",
+      "triggers": ["20% interest", "30% return", "monthly return", "high interest scheme"]
+    }
+  ],
+  "riskPenaltyScore": 30,
+  "guidance": "Always cross-check whether the entity is on the RBI list of deposit-taking NBFCs. An entity calling itself an NBFC does not have automatic permission to accept public money."
+}

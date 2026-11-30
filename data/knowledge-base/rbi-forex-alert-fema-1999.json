@@ -1,0 +1,26 @@
+{
+  "id": "rbi-forex-alert-fema-1999",
+  "title": "RBI Caution on Unauthorised Forex Trading Platforms & FEMA 1999",
+  "shortTitle": "RBI Forex Alert & FEMA 1999",
+  "authority": "RBI",
+  "authorityFull": "Reserve Bank of India",
+  "category": "Foreign Exchange & Binary Trading",
+  "officialUrl": "https://rbi.org.in/Scripts/bs_viewcontent.aspx?Id=4235",
+  "summary": "Under the Foreign Exchange Management Act (FEMA), 1999, electronic trading in forex / currency pairs is permitted only on recognized stock exchanges (NSE, BSE, MSE) through authorized dealer banks. Offshore electronic trading platforms (ETPs) and binary option brokers are illegal in India.",
+  "provisions": [
+    {
+      "section": "FEMA 1999 Section 3 & 4",
+      "heading": "Prohibition on Unauthorised Foreign Exchange Transactions",
+      "content": "Resident persons in India are strictly prohibited from dealing in foreign exchange or making foreign remittances for margin trading, forex speculation, or binary options on unauthorized Electronic Trading Platforms (ETPs).",
+      "triggers": ["forex", "binary options", "currency trading", "fx broker", "eur/usd", "crypto trading bot", "mirror trading"]
+    },
+    {
+      "section": "RBI Press Release & Alert List",
+      "heading": "Caution Against Offshore Forex Portals and Mirror Trading",
+      "content": "RBI regularly publishes an Alert List of unauthorized platforms (including OctaFX, Olymp Trade, Binomo, Quotex, IQ Option, etc.) which lure residents with promises of huge profits, automated copy-trading, and local UPI deposit agents. Facilitating payments to these entities violates FEMA and PMLA.",
+      "triggers": ["octafx", "olymptrade", "quotex", "binomo", "copy trade", "bot trading", "forex robot"]
+    }
+  ],
+  "riskPenaltyScore": 40,
+  "guidance": "Promoting or depositing funds into offshore forex/binary platforms via domestic UPI or credit cards is an offence under FEMA, 1999. Do not trust social media posts claiming licensed forex bot profits."
+}

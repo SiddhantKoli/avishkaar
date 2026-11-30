@@ -1,0 +1,26 @@
+{
+  "id": "consumer-protection-dark-patterns-2023",
+  "title": "Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA / CPA 2019)",
+  "shortTitle": "CCPA Dark Patterns Guidelines 2023",
+  "authority": "Consumer Protection / Law",
+  "authorityFull": "Central Consumer Protection Authority & Ministry of Consumer Affairs",
+  "category": "Consumer Protection & Dark Patterns",
+  "officialUrl": "https://consumeraffairs.nic.in/",
+  "summary": "Statutory guidelines issued under Section 18 of the Consumer Protection Act, 2019 outlaws deceptive design patterns, artificial scarcity, false urgency, and disguised advertisements in digital media.",
+  "provisions": [
+    {
+      "section": "Annexure 1, Clause 1",
+      "heading": "False Urgency / Artificial Scarcity",
+      "content": "Falsely stating or implying urgency or scarcity of an investment slot, product, or subscription, such as 'Only 2 slots left!', 'Join before midnight!', or 'Offer expires in 10 minutes!', to manipulate the consumer into making an immediate financial decision without due diligence.",
+      "triggers": ["last chance", "only today", "limited slots", "act now", "hurry", "don't miss out", "before midnight", "closing soon"]
+    },
+    {
+      "section": "Annexure 1, Clause 7",
+      "heading": "Disguised Advertisements & Paid Endorsements",
+      "content": "Masking advertisements, sponsored stock mentions, or paid promoter deals as organic editorial content, personal investment logs, or unsolicited advice without prominent '#Ad' or '#Sponsored' tags.",
+      "triggers": ["personal experience", "honest review", "secret discovery", "not sponsored"]
+    }
+  ],
+  "riskPenaltyScore": 20,
+  "guidance": "Posts using high-pressure countdowns and artificial urgency violate the Consumer Protection Act and are designed to rush you before checking facts."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sebi-finfluencer-circular-2024",
+  "title": "SEBI Master Circular on Regulated Entities and Financial Influencers (Aug 2024)",
+  "shortTitle": "SEBI Finfluencer Circular 2024",
+  "authority": "SEBI",
+  "authorityFull": "Securities and Exchange Board of India",
+  "category": "Social Media Finfluencers & Affiliates",
+  "officialUrl": "https://www.sebi.gov.in/legal/circulars/aug-2024/measures-to-address-the-risks-associated-with-unregistered-entities-and-finfluencers_86047.html",
+  "summary": "SEBI circular prohibiting registered brokers, mutual funds, and intermediaries from having any direct or indirect association, referral sharing, or promotional collaboration with unregistered finfluencers or any individual promising guaranteed returns.",
+  "provisions": [
+    {
+      "section": "Clause 2.1 & 2.2",
+      "heading": "Prohibition of Association with Unregistered Entities",
+      "content": "No SEBI regulated entity, or its agents, shall associate with any person who, directly or indirectly, provides advice or makes claims of returns or performance in respect of securities, without being registered with SEBI. Paying referral commissions to unregistered influencers is illegal.",
+      "triggers": ["referral link", "use code", "sign up with my broker", "affiliate link", "finfluencer", "dm for link"]
+    },
+    {
+      "section": "Clause 3",
+      "heading": "Absolute Ban on Assured or Guaranteed Return Promoters",
+      "content": "Regulated entities are expressly barred from partnering with anyone who promises guaranteed, assured, or fixed returns, whether in market securities, algo trading, or PMS.",
+      "triggers": ["assured returns", "guaranteed profit", "zero loss strategy", "fixed monthly returns"]
+    }
+  ],
+  "riskPenaltyScore": 30,
+  "guidance": "If a social media influencer provides referral links to a broker or trading platform while giving stock recommendations, both the influencer and the scheme violate SEBI regulations unless registered."
+}

@@ -4,8 +4,20 @@ export const statementSchema = z.object({
   text: z.string().min(1),
   label: z.enum(['Verified fact', 'Unverified claim', 'AI interpretation']),
 });
-export const statusSchema = z.enum(['Registration matched', 'Registration not found', 'Could not be verified', 'Not applicable / not established as necessary']);
-export const sourceSchema = z.object({ title: z.string().min(1), url: z.url().refine((value) => /^https?:\/\//.test(value)), purpose: z.string().min(1) });
+
+export const statusSchema = z.enum([
+  'Registration matched',
+  'Registration not found',
+  'Could not be verified',
+  'Not applicable / not established as necessary',
+]);
+
+export const sourceSchema = z.object({
+  title: z.string().min(1),
+  url: z.string().refine((value) => /^https?:\/\//.test(value), { message: 'Invalid URL format' }),
+  purpose: z.string().min(1),
+});
+
 export const claimSchema = z.object({
   contentType: z.string().min(1),
   entities: z.array(z.string()).max(20),
@@ -16,13 +28,54 @@ export const claimSchema = z.object({
   recommendations: z.array(z.string()).max(10),
   registrationNumbers: z.array(z.string()).max(10),
 });
+
+export const scoreBreakdownItemSchema = z.object({
+  category: z.string().min(1),
+  deduction: z.number().min(0).max(100),
+  status: z.enum(['pass', 'warning', 'fail']),
+  reason: z.string().min(1),
+  statuteCited: z.string().optional(),
+});
+
+export const scoreSchema = z.object({
+  riskScore: z.number().min(0).max(100), // 0 to 100 (higher = riskier)
+  credibilityScore: z.number().min(0).max(100), // 100 - riskScore
+  riskLevel: z.enum(['Low Risk', 'Moderate Risk', 'High Risk', 'Critical Risk']),
+  summary: z.string().min(1),
+  breakdown: z.array(scoreBreakdownItemSchema),
+});
+
+export const legalViolationSchema = z.object({
+  authority: z.enum(['RBI', 'SEBI', 'IRDAI', 'PFRDA', 'Consumer Protection / Law']),
+  regulation: z.string().min(1),
+  severity: z.enum(['critical', 'high', 'medium', 'low']),
+  summary: z.string().min(1),
+  referenceQuote: z.string().nullable(),
+  officialActUrl: z.string().optional(),
+});
+
+export const knowledgeBaseCitationSchema = z.object({
+  id: z.string().min(1),
+  documentTitle: z.string().min(1),
+  issuingAuthority: z.string().min(1),
+  sectionOrClause: z.string().min(1),
+  keyProvision: z.string().min(1),
+  url: z.string().optional(),
+});
+
 export const reportSchema = z.object({
   id: z.string().min(1),
   demo: z.boolean(),
-  assessment: z.enum(['Potential warning signs detected', 'Some information verified', 'Unable to verify important claims', 'Insufficient information']),
+  assessment: z.enum([
+    'Potential warning signs detected',
+    'Some information verified',
+    'Unable to verify important claims',
+    'Insufficient information',
+  ]),
   summary: statementSchema,
   extractedText: z.string().max(40000),
   claims: claimSchema,
+  score: scoreSchema,
   regulatory: z.object({
     regulator: z.enum(['SEBI', 'RBI', 'IRDAI', 'PFRDA', 'Not established']),
     entity: z.string().nullable(),
@@ -31,7 +84,15 @@ export const reportSchema = z.object({
     explanation: statementSchema,
     links: z.array(sourceSchema),
   }),
-  indicators: z.array(z.object({ title: z.string(), why: statementSchema, excerpt: z.string().nullable() })),
+  legalViolations: z.array(legalViolationSchema),
+  knowledgeBaseCitations: z.array(knowledgeBaseCitationSchema),
+  indicators: z.array(
+    z.object({
+      title: z.string(),
+      why: statementSchema,
+      excerpt: z.string().nullable(),
+    })
+  ),
   evidence: z.object({
     supported: z.array(statementSchema),
     unverified: z.array(statementSchema),
@@ -41,6 +102,10 @@ export const reportSchema = z.object({
   sources: z.array(sourceSchema),
   liveVerificationPerformed: z.boolean(),
 });
+
 export type Report = z.infer<typeof reportSchema>;
 export type Claims = z.infer<typeof claimSchema>;
 export type Statement = z.infer<typeof statementSchema>;
+export type ReportScore = z.infer<typeof scoreSchema>;
+export type LegalViolation = z.infer<typeof legalViolationSchema>;
+export type KnowledgeBaseCitation = z.infer<typeof knowledgeBaseCitationSchema>;

@@ -1,0 +1,26 @@
+{
+  "id": "rbi-prize-chits-money-circulation-1978",
+  "title": "Prize Chits and Money Circulation Schemes (Banning) Act, 1978 & RBI Sachet",
+  "shortTitle": "Prize Chits & MLM Banning Act",
+  "authority": "RBI",
+  "authorityFull": "Reserve Bank of India & Department of Consumer Affairs",
+  "category": "Ponzi Schemes & Multi-Level Marketing (MLM)",
+  "officialUrl": "https://sachet.rbi.org.in/",
+  "summary": "Prohibits all forms of pyramid schemes, Ponzi plans, referral networks, and money circulation schemes where participants earn money by enlisting new members rather than genuine economic activity.",
+  "provisions": [
+    {
+      "section": "Section 3 & 4",
+      "heading": "Prohibition of Prize Chits and Money Circulation Schemes",
+      "content": "No person shall promote, conduct, or participate in any prize chit or money circulation scheme. Enrolling members in return for commission, referral perks, or promises of escalating income from downlines is an illegal pyramid offense.",
+      "triggers": ["referral code", "refer and earn", "invite friends", "affiliate income", "downline", "matrix plan", "network income"]
+    },
+    {
+      "section": "Sachet Portal Advisory",
+      "heading": "Reporting Unauthorised Deposit Schemes",
+      "content": "The RBI Sachet initiative provides a single platform to verify whether an entity is registered under any of the six regulators (RBI, SEBI, IRDAI, PFRDA, MCA, NHB) and file direct complaints against Ponzi/MLM traps.",
+      "triggers": ["join our club", "vip group", "exclusive group", "daily income"]
+    }
+  ],
+  "riskPenaltyScore": 35,
+  "guidance": "Schemes where returns or access depend on sharing referral codes or recruiting others violate the Prize Chits Act."
+}
