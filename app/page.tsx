@@ -48,7 +48,6 @@ export default function HomePage() {
         <p className="landing-lead">FIN-SIGHT reads a finance post, reel or WhatsApp forward and shows what it claims, what looks risky, and where to verify it.</p>
         <div className="landing-actions">
           <Link href="/check" className="btn btn-primary">Check a post <ArrowRight size={18} aria-hidden="true" /></Link>
-          <Link href="/results/demo" className="landing-link">See a sample report</Link>
         </div>
         <p className="landing-note">Screenshots aren’t saved. Educational, not investment advice.</p>
       </div>

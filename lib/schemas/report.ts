@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const statementSchema = z.object({
   text: z.string().min(1),
-  label: z.enum(['Verified fact', 'Unverified claim', 'AI interpretation']),
+  label: z.enum(['Verified fact', 'Unverified claim', 'AI interpretation', 'Analysis']),
 });
 
 export const statusSchema = z.enum([
@@ -65,7 +65,6 @@ export const knowledgeBaseCitationSchema = z.object({
 
 export const reportSchema = z.object({
   id: z.string().min(1),
-  demo: z.boolean(),
   assessment: z.enum([
     'Potential warning signs detected',
     'Some information verified',

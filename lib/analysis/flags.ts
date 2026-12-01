@@ -13,13 +13,13 @@ const rules: { title: string; pattern: RegExp; why: string }[] = [
 export function detectFlags(text: string): Indicator[] {
   const result: Indicator[] = rules.flatMap((rule) => {
     const match = text.match(rule.pattern);
-    return match ? [{ title: rule.title, why: { text: rule.why, label: 'AI interpretation' as const }, excerpt: match[0] }] : [];
+    return match ? [{ title: rule.title, why: { text: rule.why, label: 'Analysis' as const }, excerpt: match[0] }] : [];
   });
   if (/(?:invest|returns?|profit|stock|crypto|trade)/i.test(text) && !/\b(?:risk|loss|can lose|may fall|disclosure)\b/i.test(text)) {
-    result.push({ title: 'No risk disclosure in submitted text', why: { text: 'The text provided does not explain how money could be lost. The full post may contain information that was not submitted.', label: 'AI interpretation' }, excerpt: null });
+    result.push({ title: 'No risk disclosure in submitted text', why: { text: 'The text provided does not explain how money could be lost. The full post may contain information that was not submitted.', label: 'Analysis' }, excerpt: null });
   }
   if (/(?:guaranteed|assured|fixed)\s+(?:[\w%]+\s+){0,3}(?:returns?|profit|income)/i.test(text) && !/\b(?:audited|source|evidence|report|filing)\b/i.test(text)) {
-    result.push({ title: 'Supporting evidence not provided', why: { text: 'The submitted text does not include a checkable source for the return promise. A link or document elsewhere in the full post may add context.', label: 'AI interpretation' }, excerpt: null });
+    result.push({ title: 'Supporting evidence not provided', why: { text: 'The submitted text does not include a checkable source for the return promise. A link or document elsewhere in the full post may add context.', label: 'Analysis' }, excerpt: null });
   }
   return result;
 }

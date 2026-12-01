@@ -24,7 +24,7 @@ Use Node.js 20 or newer.
    GEMINI_API_KEY=your_gemini_api_key_here
    GEMINI_MODEL=gemini-2.5-flash
    ```
-   *(Without an API key, the app runs in deterministic local demo mode using the bundled knowledge base and local OCR)*.
+   *(Without an API key, the app checks submitted content using local rules, the built-in knowledge base, and local OCR.)*
 3. Run `npm run dev`.
 4. Open [http://localhost:3000](http://localhost:3000).
 

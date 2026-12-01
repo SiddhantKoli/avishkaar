@@ -137,7 +137,6 @@ a { color: inherit; }
 .soft-panel { background: var(--soft); }
 .upload-zone { border-color: var(--strong-line); background: var(--soft); }
 .upload-zone-active { border-color: var(--teal); background: var(--soft); }
-.demo-banner { border-color: var(--amber-line); background: var(--amber-bg); color: var(--amber); }
 .error-panel { border-color: var(--red-line); background: var(--red-bg); color: var(--red); }
 .claim-highlight { background: var(--mark); color: var(--ink); padding-inline: .125rem; border-radius: 3px; }
 .progress-track { background: var(--line); }

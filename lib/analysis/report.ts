@@ -14,13 +14,12 @@ import {
   type KnowledgeBaseCitation,
 } from '@/lib/schemas/report';
 
-const interpretation = (text: string): Statement => ({ text, label: 'AI interpretation' });
+const interpretation = (text: string): Statement => ({ text, label: 'Analysis' });
 const unverified = (text: string): Statement => ({ text, label: 'Unverified claim' });
 
 export function assembleReport(
   text: string,
   options: {
-    demo: boolean;
     claims?: Claims;
     sourceUrl?: string;
     verifiedResults?: {
@@ -88,7 +87,6 @@ export function assembleReport(
 
   const report = {
     id: randomUUID(),
-    demo: options.demo,
     assessment,
     summary: interpretation(summaryText),
     extractedText: text,
@@ -105,7 +103,7 @@ export function assembleReport(
     },
     checklist,
     sources,
-    liveVerificationPerformed: !options.demo && Boolean(process.env.GEMINI_API_KEY),
+    liveVerificationPerformed: Boolean(options.verifiedResults),
   } satisfies Report;
 
   return reportSchema.parse(report);

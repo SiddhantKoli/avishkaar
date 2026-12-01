@@ -325,10 +325,8 @@ export function ReportView({ report }: { report: Report }) {
             <Link href="/check" className="report-back"><ArrowLeft size={16} aria-hidden="true" /> New check</Link>
             <h1 className="report-title">What we found.</h1>
             <p className="report-sub">
-              {report.demo
-                ? 'Sample report showing how financial claims are assessed.'
-                : 'Assessed against RBI, SEBI and consumer-protection rules.'}
-              {report.liveVerificationPerformed && <span className="report-live"><CheckCircle2 size={14} aria-hidden="true" /> Live AI verification</span>}
+              Checked against built-in RBI, SEBI and consumer-protection references.
+              {report.liveVerificationPerformed && <span className="report-live"><CheckCircle2 size={14} aria-hidden="true" /> AI-assisted analysis</span>}
             </p>
           </div>
           <div className="mode-wrap">
@@ -351,12 +349,6 @@ export function ReportView({ report }: { report: Report }) {
       </section>
 
       <div className="container-page py-8 sm:py-10">
-        {report.demo && (
-          <div role="status" className="mb-8 flex items-start gap-3 rounded-lg border demo-banner px-5 py-4 text-sm font-semibold">
-            <AlertTriangle size={18} className="shrink-0" /> DEMO MODE: sample result, not a live regulatory check
-          </div>
-        )}
-
         {mode === 'message' ? (
           <div>
             <MessageView report={report} onOpenAnalysis={() => { setMode('analysis'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
@@ -394,7 +386,7 @@ export function ReportView({ report }: { report: Report }) {
               This describes the submitted wording against RBI, SEBI, and Indian financial regulations. It is not an endorsement of any person, company, or investment.
             </p>
             <div className="mt-4">
-              <StatementTag label="AI interpretation" />
+              <StatementTag label="Analysis" />
             </div>
           </section>
 
@@ -431,12 +423,12 @@ export function ReportView({ report }: { report: Report }) {
               <div>
                 <p className="text-muted">Relevant regulator</p>
                 <p className="font-semibold mt-1">{report.regulatory.regulator}</p>
-                <StatementTag label="AI interpretation" />
+                <StatementTag label="Analysis" />
               </div>
               <div>
                 <p className="text-muted">Entity named</p>
                 <p className="font-semibold mt-1">{report.regulatory.entity || 'Not established'}</p>
-                <StatementTag label={report.regulatory.entity ? 'Unverified claim' : 'AI interpretation'} />
+                <StatementTag label={report.regulatory.entity ? 'Unverified claim' : 'Analysis'} />
               </div>
               <div>
                 <p className="text-muted">Registration number in post</p>
@@ -444,7 +436,7 @@ export function ReportView({ report }: { report: Report }) {
                   {report.regulatory.registrationNumber || 'None found'}
                 </p>
                 <StatementTag
-                  label={report.regulatory.registrationNumber ? 'Unverified claim' : 'AI interpretation'}
+                  label={report.regulatory.registrationNumber ? 'Unverified claim' : 'Analysis'}
                 />
               </div>
               <div>
@@ -454,7 +446,7 @@ export function ReportView({ report }: { report: Report }) {
                     ? 'Could not be verified automatically'
                     : report.regulatory.status}
                 </p>
-                <StatementTag label="AI interpretation" />
+                <StatementTag label="Analysis" />
               </div>
             </div>
             <div className="mt-6 rounded-lg soft-panel px-5 py-4 text-sm leading-6">
@@ -506,7 +498,7 @@ export function ReportView({ report }: { report: Report }) {
           <section id="evidence" className="rule pt-10">
             <h2 className="section-heading">Evidence</h2>
             <p className="mt-3 text-sm text-muted">
-              Live verification not performed. Claims need checking against independent evidence.
+              Claims and registration details still need checking against independent evidence and official records.
             </p>
             <Accordion type="multiple" defaultValue={['unverified']} className="mt-5 border-t border-line">
               <AccordionItem value="supported">

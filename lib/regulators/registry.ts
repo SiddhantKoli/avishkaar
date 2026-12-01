@@ -29,7 +29,7 @@ export function mapRegulator(text: string, claims: Claims): Report['regulatory']
     status: applicable ? 'Could not be verified' : 'Not applicable / not established as necessary',
     explanation: {
       text: applicable ? 'Could not be verified automatically. Check the named entity and any registration number in the official lookup. Registration does not mean the regulator endorses this post, product, or any promised return.' : 'A relevant regulator or need for registration is not established from this content.',
-      label: 'AI interpretation',
+      label: 'Analysis',
     },
     links,
   };

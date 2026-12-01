@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     let text = '';
     let sourceUrl: string | undefined;
 
-    const hasAiKey = Boolean(process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY);
+    const hasAiKey = Boolean(process.env.GEMINI_API_KEY);
 
     if (mode === 'text') {
       text = textInputSchema.parse(form.get('text'));
@@ -59,19 +59,17 @@ export async function POST(request: Request) {
     text = redactSensitive(text).trim();
     if (text.length < 15) throw new Error('There is not enough readable text to assess. Paste more of the post.');
 
-    const demo = !hasAiKey;
-    const claims = demo ? undefined : await extractClaimsWithAI(text);
-    const verifiedResults = demo || !claims ? undefined : await verifyWithKnowledgeBaseAI(text, claims);
+    const claims = hasAiKey ? await extractClaimsWithAI(text) : undefined;
+    const verifiedResults = claims ? await verifyWithKnowledgeBaseAI(text, claims) : undefined;
 
     const report = assembleReport(text, {
-      demo,
       claims,
       sourceUrl,
       verifiedResults,
     });
 
     saveReport(report);
-    return NextResponse.json({ id: report.id, demo, report });
+    return NextResponse.json({ id: report.id, report });
   } catch (error) {
     const message =
       error instanceof z.ZodError

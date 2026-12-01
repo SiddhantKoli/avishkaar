@@ -1,4 +1,3 @@
-import { makeDemoReport } from '@/data/demo/scenario';
 import { getReport } from '@/lib/analysis/store';
 import { ResultResolver } from '@/components/result-resolver';
 
@@ -8,7 +7,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
   const { id } = await params;
   let serverReport = null;
   try {
-    serverReport = id === 'demo' ? makeDemoReport() : getReport(id);
+    serverReport = getReport(id);
   } catch (err) {
     console.warn('Error retrieving server report for id:', id, err);
   }

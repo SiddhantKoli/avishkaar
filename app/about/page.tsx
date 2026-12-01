@@ -44,9 +44,9 @@ export default function AboutPage() {
         </section>
 
         <section className="py-8 border-b border-line">
-          <h2 className="section-heading">Live AI & Demo Modes</h2>
+          <h2 className="section-heading">How the analysis works</h2>
           <p className="mt-4 leading-7 text-muted">
-            Configured with Google Gemini 2.5, FIN-SIGHT performs multimodal vision screenshot transcription and deep regulatory verification. Without an API key, local rules and the knowledge base deliver an educational demo evaluation.
+            FIN-SIGHT checks submitted wording with local rules and a built-in legal knowledge base. When Google Gemini is configured, it can also help extract claims and compare them with those references. The report does not independently confirm a person’s registration or the truth of a financial claim.
           </p>
         </section>
       </div>
