@@ -36,21 +36,11 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-navy/20 dark:border-line bg-surface/90 hover:bg-surface text-navy text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+      className="theme-toggle"
       title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
     >
-      {theme === 'dark' ? (
-        <>
-          <Sun size={14} className="text-amber-500" />
-          <span className="hidden sm:inline">Light</span>
-        </>
-      ) : (
-        <>
-          <Moon size={14} className="text-navy" />
-          <span className="hidden sm:inline">Dark</span>
-        </>
-      )}
+      {theme === 'dark' ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
     </button>
   );
 }
