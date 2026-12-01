@@ -248,10 +248,10 @@ export function MessageView({ report, onOpenAnalysis }: { report: Report; onOpen
         </div>
 
         {flagged.length > 0 && (
-          <details className="rail-list rail-flags">
+          <details className="rail-list rail-disclosure">
             <summary>
-              <span className="rail-flags-title"><MessageSquareText size={16} aria-hidden="true" /> In this message</span>
-              <span className="rail-flags-count">{flagged.length} {flagged.length === 1 ? 'phrase' : 'phrases'}</span>
+              <span className="rail-disclosure-title"><MessageSquareText size={16} aria-hidden="true" /> In this message</span>
+              <span className="rail-disclosure-count">{flagged.length} {flagged.length === 1 ? 'phrase' : 'phrases'}</span>
             </summary>
             <ul>
               {flagged.map((s) => (
@@ -267,8 +267,11 @@ export function MessageView({ report, onOpenAnalysis }: { report: Report; onOpen
         )}
 
         {uniqueLaw.length > 0 && (
-          <div className="rail-list">
-            <h2><Scale size={15} aria-hidden="true" /> Rules it may break</h2>
+          <details className="rail-list rail-disclosure">
+            <summary>
+              <span className="rail-disclosure-title"><Scale size={16} aria-hidden="true" /> Rules it may break</span>
+              <span className="rail-disclosure-count">{uniqueLaw.length} {uniqueLaw.length === 1 ? 'rule' : 'rules'}</span>
+            </summary>
             <ul className="rail-laws">
               {uniqueLaw.map((n) => (
                 <li key={n.id}>
@@ -279,7 +282,7 @@ export function MessageView({ report, onOpenAnalysis }: { report: Report; onOpen
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         )}
       </aside>
     </div>
