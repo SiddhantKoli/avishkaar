@@ -112,7 +112,7 @@ export function calculateScoreAndViolations(
   } else if (hasRegistration) {
     breakdown.push({
       category: 'Regulatory Licensing & Registration',
-      deduction: 5,
+      deduction: 0,
       status: 'warning',
       reason: `Registration number (${claims.registrationNumbers[0]}) cited in post must be independently verified on official registry.`,
       statuteCited: 'SEBI Intermediaries Registry',

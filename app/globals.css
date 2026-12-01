@@ -521,17 +521,17 @@ body:has(.landing-hero) .site-header { position: absolute; top: 0; left: 0; righ
   .analysis-layout { display: flex; flex-direction: column; gap: 1rem; }
   .analysis-track { position: sticky; top: 0; align-self: stretch; z-index: 10; }
   .analysis-track-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; border-radius: 9px; box-shadow: 0 3px 0 #F7C948; }
-  .analysis-score { flex-direction: row; align-items: center; gap: .45rem; height: 100%; padding: .55rem .75rem; border-bottom: 0; border-right: 3px solid var(--risk-color); }
+  .analysis-score { flex-direction: column; align-items: flex-start; justify-content: center; gap: .25rem; height: 100%; padding: .55rem .75rem; border-bottom: 0; border-right: 3px solid var(--risk-color); }
   .analysis-score-label { font-size: .65rem; }
   .analysis-score-number { font-size: 1.65rem; }
   .analysis-score-number span { font-size: .65rem; }
-  .analysis-risk-level { display: none; }
+  .analysis-risk-level { font-size: .62rem; padding: .1rem .35rem; }
   .analysis-progress { padding: .45rem .7rem .2rem; }
   .analysis-progress-copy { font-size: .68rem; }
   .analysis-progress-track { margin-top: .35rem; }
   .analysis-track-nav { display: none; }
   .analysis-track-now { grid-column: 2; padding: 0 .7rem .4rem; border-top: 0; font-size: .68rem; }
-  .analysis-track-now > span { display: none; }
+  .analysis-track-now > span { display: block; }
   .analysis-main { width: 100%; }
   .analysis-section { scroll-margin-top: 7.5rem; }
 }

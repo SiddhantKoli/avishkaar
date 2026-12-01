@@ -30,7 +30,7 @@ export function AnalysisView({ report }: { report: Report }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = sections[activeIndex];
   const next = sections[activeIndex + 1];
-  const scoreDrivers = report.score.breakdown.filter((item) => item.deduction > 0);
+  const scoreDrivers = report.score.breakdown.filter((item) => item.status === 'fail' && item.deduction > 0);
   const tone = riskTone(report.score.riskLevel);
 
   useEffect(() => {
@@ -120,11 +120,11 @@ export function AnalysisView({ report }: { report: Report }) {
                 <li key={item.category}>
                   <span className={`analysis-check-status analysis-check-${item.status}`}>{item.status === 'fail' ? 'Flagged' : item.status === 'warning' ? 'Review' : 'No flag'}</span>
                   <div><strong>{item.category}</strong><p>{item.reason}</p>{item.statuteCited && <small>{item.statuteCited}</small>}</div>
-                  <b>{item.deduction > 0 ? `+${item.deduction}` : '0'}</b>
+                  <b>{item.status === 'fail' && item.deduction > 0 ? `+${item.deduction}` : '0'}</b>
                 </li>
               ))}
             </ul>
-            <p className="analysis-footnote">Credibility index: {report.score.credibilityScore}/100. This is the inverse of the risk score, not a separate verification.</p>
+            <p className="analysis-footnote">The risk score is capped at 100. Credibility index: {report.score.credibilityScore}/100. This is the inverse of the risk score, not a separate verification.</p>
           </details>
         </section>
 
