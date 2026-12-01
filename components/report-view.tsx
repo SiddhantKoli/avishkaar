@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
@@ -9,12 +10,16 @@ import {
   ExternalLink,
   FileQuestion,
   Info,
+  LayoutDashboard,
+  MessageSquareText,
   Scale,
   ShieldAlert,
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { MessageView } from '@/components/message-view';
+import { Skyline } from '@/components/skyline';
 import type { Report, Statement, ReportScore, LegalViolation, KnowledgeBaseCitation } from '@/lib/schemas/report';
 
 function StatementTag({ label }: { label: Statement['label'] }) {
@@ -304,34 +309,61 @@ const nav = [
 
 export function ReportView({ report }: { report: Report }) {
   const warning = report.assessment === 'Potential warning signs detected';
+  const [mode, setMode] = useState<'message' | 'analysis'>('message');
+
+  const modes = [
+    { id: 'message' as const, label: 'Message view', hint: 'Your message, with the risky phrases marked', Icon: MessageSquareText },
+    { id: 'analysis' as const, label: 'Full analysis', hint: 'Score, rules checked, evidence and sources', Icon: LayoutDashboard },
+  ];
 
   return (
-    <div className="container-page py-9 sm:py-12">
-      <Link href="/check" className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-navy">
-        <ArrowLeft size={16} /> New check
-      </Link>
-      <div className="mt-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
-        <div>
-          <p className="eyebrow mb-3">FIN-SIGHT Regulatory Verification Report</p>
-          <h1 className="display text-5xl sm:text-6xl text-navy">What we found.</h1>
+    <div className="report-page">
+      <section className="report-hero">
+        <Skyline />
+        <div className="container-page report-hero-inner">
+          <div>
+            <Link href="/check" className="report-back"><ArrowLeft size={16} aria-hidden="true" /> New check</Link>
+            <h1 className="report-title">What we found.</h1>
+            <p className="report-sub">
+              {report.demo
+                ? 'Sample report showing how financial claims are assessed.'
+                : 'Assessed against RBI, SEBI and consumer-protection rules.'}
+              {report.liveVerificationPerformed && <span className="report-live"><CheckCircle2 size={14} aria-hidden="true" /> Live AI verification</span>}
+            </p>
+          </div>
+          <div className="mode-wrap">
+            <div role="group" aria-label="How to view this report" className="mode-switch">
+              {modes.map(({ id, label, Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={mode === id}
+                  className="mode-btn"
+                  onClick={() => setMode(id)}
+                >
+                  <Icon size={17} aria-hidden="true" /> {label}
+                </button>
+              ))}
+            </div>
+            <p className="mode-hint">{modes.find((m) => m.id === mode)?.hint}</p>
+          </div>
         </div>
-        <div className="text-right">
-          <p className="text-sm text-muted">Powered by Google Gemini 2.5 & Legal Knowledge Base</p>
-          {report.liveVerificationPerformed && (
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal mt-1">
-              <CheckCircle2 size={13} /> AI Regulatory Verification Active
-            </span>
-          )}
-        </div>
-      </div>
+      </section>
 
-      {report.demo && (
-        <div role="status" className="mt-8 flex items-start gap-3 rounded-lg border demo-banner px-5 py-4 text-sm font-semibold">
-          <AlertTriangle size={18} className="shrink-0" /> DEMO MODE: sample result, not a live regulatory check
-        </div>
-      )}
+      <div className="container-page py-8 sm:py-10">
+        {report.demo && (
+          <div role="status" className="mb-8 flex items-start gap-3 rounded-lg border demo-banner px-5 py-4 text-sm font-semibold">
+            <AlertTriangle size={18} className="shrink-0" /> DEMO MODE: sample result, not a live regulatory check
+          </div>
+        )}
 
-      <div className="mt-8 grid lg:grid-cols-[210px_minmax(0,1fr)] gap-10 lg:gap-14">
+        {mode === 'message' ? (
+          <div>
+            <MessageView report={report} onOpenAnalysis={() => { setMode('analysis'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+          </div>
+        ) : (
+          <div>
+      <div className="grid lg:grid-cols-[210px_minmax(0,1fr)] gap-10 lg:gap-14">
         <nav aria-label="Report sections" className="hidden lg:block">
           <div className="sticky top-7 border-l border-line pl-4 text-sm space-y-3">
             {nav.map(([id, title]) => (
@@ -582,6 +614,9 @@ export function ReportView({ report }: { report: Report }) {
             </ul>
           </section>
         </div>
+      </div>
+          </div>
+        )}
       </div>
     </div>
   );
