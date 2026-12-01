@@ -28,9 +28,15 @@ function StatementList({ items, empty }: { items: Statement[]; empty: string }) 
 export function AnalysisView({ report }: { report: Report }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedSignal, setSelectedSignal] = useState(0);
   const active = sections[activeIndex];
   const next = sections[activeIndex + 1];
   const scoreDrivers = report.score.breakdown.filter((item) => item.status === 'fail' && item.deduction > 0);
+  const signal = report.indicators[selectedSignal];
+  const ruleGroups = [...new Set(report.legalViolations.map((item) => item.authority))].map((authority) => ({
+    authority,
+    rules: report.legalViolations.filter((item) => item.authority === authority),
+  }));
   const tone = riskTone(report.score.riskLevel);
 
   useEffect(() => {
@@ -95,9 +101,11 @@ export function AnalysisView({ report }: { report: Report }) {
           <div className="analysis-verdict">
             <p className="analysis-verdict-label">Overall assessment</p>
             <h3>{report.assessment}</h3>
-            <p>{report.score.summary}</p>
+            <p>{report.indicators.length > 0
+              ? `${report.indicators.length} wording ${report.indicators.length === 1 ? 'pattern needs' : 'patterns need'} a closer look. Check the claim and any registration before acting.`
+              : 'No specific wording pattern was flagged. The claim still needs independent checking.'}</p>
           </div>
-          <p className="analysis-caution">This score describes wording that needs a closer look. It does not confirm whether a person is registered or a financial claim is true.</p>
+          <p className="analysis-caution">The risk score flags wording; it does not verify a person or a promised return.</p>
 
           <div className="analysis-subhead">
             <h3>What added to the score</h3>
@@ -107,12 +115,16 @@ export function AnalysisView({ report }: { report: Report }) {
             <ul className="analysis-drivers">
               {scoreDrivers.map((item) => (
                 <li key={item.category}>
-                  <div><strong>{item.category}</strong><p>{item.reason}</p></div>
+                  <strong>{item.category}</strong>
                   <span>+{item.deduction}</span>
                 </li>
               ))}
             </ul>
           ) : <p className="analysis-empty">No score-raising patterns were found in the submitted text.</p>}
+          <details className="analysis-disclosure analysis-score-explanation">
+            <summary>Read the score explanation <ChevronRight size={17} aria-hidden="true" /></summary>
+            <div className="analysis-disclosure-body"><p>{report.score.summary}</p></div>
+          </details>
           <details className="analysis-disclosure">
             <summary>See every score check <ChevronRight size={17} aria-hidden="true" /></summary>
             <ul className="analysis-checks">
@@ -130,46 +142,63 @@ export function AnalysisView({ report }: { report: Report }) {
 
         <section id="signals" className="analysis-section" aria-labelledby="signals-title">
           <div className="analysis-section-heading"><span className="analysis-section-icon"><CircleHelp size={21} /></span><div><p className="analysis-kicker">The wording</p><h2 id="signals-title">What stood out</h2></div></div>
-          <p className="analysis-lead">These patterns suggest questions to ask. A flag by itself is not proof of wrongdoing.</p>
-          {report.indicators.length > 0 ? (
-            <ol className="analysis-signals">
-              {report.indicators.map((item, index) => (
-                <li key={`${item.title}-${index}`}>
-                  <span className="analysis-signal-number">{String(index + 1).padStart(2, '0')}</span>
-                  <div><h3>{item.title}</h3><p>{item.why.text}</p>{item.excerpt && <blockquote>“{item.excerpt}”</blockquote>}</div>
-                </li>
-              ))}
-            </ol>
+          <p className="analysis-lead">Choose a finding to see the phrase and why it matters.</p>
+          {signal ? (
+            <div className="analysis-signal-explorer">
+              <div className="analysis-signal-picker" role="group" aria-label="Findings in the submitted text">
+                {report.indicators.map((item, index) => (
+                  <button
+                    key={`${item.title}-${index}`}
+                    type="button"
+                    aria-pressed={selectedSignal === index}
+                    aria-controls="signal-detail"
+                    onClick={() => setSelectedSignal(index)}
+                  >
+                    <span className="analysis-signal-index">{String(index + 1).padStart(2, '0')}</span>
+                    <span>{item.title}</span>
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+              <div id="signal-detail" className="analysis-signal-detail" aria-live="polite">
+                <p className="analysis-signal-count">Finding {selectedSignal + 1} of {report.indicators.length}</p>
+                <h3>{signal.title}</h3>
+                {signal.excerpt && <blockquote>“{signal.excerpt}”</blockquote>}
+                <p>{signal.why.text}</p>
+                <button type="button" onClick={() => setSelectedSignal((selectedSignal + 1) % report.indicators.length)}>
+                  {selectedSignal + 1 === report.indicators.length ? 'Back to first finding' : 'Next finding'} <ChevronRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
           ) : <p className="analysis-empty">No specific wording patterns were found. That does not verify the post.</p>}
+          <p className="analysis-caution">A flagged phrase is a prompt to check further, not proof of wrongdoing.</p>
         </section>
 
         <section id="rules" className="analysis-section" aria-labelledby="rules-title">
           <div className="analysis-section-heading"><span className="analysis-section-icon"><Scale size={21} /></span><div><p className="analysis-kicker">Legal context</p><h2 id="rules-title">Relevant rules</h2></div></div>
-          <p className="analysis-lead">The report matched wording to these rules. Open a reference to read why it was included; a match is not a legal finding.</p>
-          {report.legalViolations.length > 0 ? (
-            <div className="analysis-disclosure-list">
-              {report.legalViolations.map((item, index) => (
-                <details className="analysis-disclosure" key={`${item.regulation}-${index}`}>
-                  <summary><span><small>{item.authority} · {item.severity} concern</small><strong>{item.regulation}</strong></span><ChevronRight size={18} aria-hidden="true" /></summary>
-                  <div className="analysis-disclosure-body"><p>{item.summary}</p>{item.referenceQuote && <p className="analysis-quote">Wording noted: “{item.referenceQuote}”</p>}{item.officialActUrl && <a href={item.officialActUrl} target="_blank" rel="noopener noreferrer">Open official framework <ArrowUpRight size={15} aria-hidden="true" /></a>}</div>
+          <p className="analysis-lead">Grouped by regulator. Open a group to see the rules that may relate to the wording.</p>
+          {ruleGroups.length > 0 ? (
+            <div className="analysis-disclosure-list analysis-rule-groups">
+              {ruleGroups.map(({ authority, rules }) => (
+                <details className="analysis-disclosure" key={authority}>
+                  <summary><span><small>{rules.length} {rules.length === 1 ? 'rule' : 'rules'} mentioned</small><strong>{authority}</strong></span><ChevronRight size={18} aria-hidden="true" /></summary>
+                  <div className="analysis-disclosure-body">
+                    <ul className="analysis-rule-items">
+                      {rules.map((item, index) => (
+                        <li key={`${item.regulation}-${index}`}>
+                          <div className="analysis-rule-heading"><h3>{item.regulation}</h3><span>{item.severity} concern</span></div>
+                          <p>{item.summary}</p>
+                          {item.referenceQuote && <p className="analysis-quote">Wording noted: “{item.referenceQuote}”</p>}
+                          {item.officialActUrl && <a href={item.officialActUrl} target="_blank" rel="noopener noreferrer">Official framework <ArrowUpRight size={15} aria-hidden="true" /></a>}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </details>
               ))}
             </div>
           ) : <p className="analysis-empty">No specific legal concerns were listed for this text.</p>}
-          {report.knowledgeBaseCitations.length > 0 && (
-            <div className="analysis-reference-group">
-              <h3>Knowledge-base references <span>{report.knowledgeBaseCitations.length}</span></h3>
-              <p>The passages used during the rule check are available below.</p>
-              <div className="analysis-disclosure-list">
-                {report.knowledgeBaseCitations.map((item, index) => (
-                  <details className="analysis-disclosure" key={`${item.id}-${index}`}>
-                    <summary><span><small>{item.issuingAuthority} · {item.sectionOrClause}</small><strong>{item.documentTitle}</strong></span><ChevronRight size={18} aria-hidden="true" /></summary>
-                    <div className="analysis-disclosure-body"><p>{item.keyProvision}</p>{item.url && <a href={item.url} target="_blank" rel="noopener noreferrer">Read the official source <ArrowUpRight size={15} aria-hidden="true" /></a>}</div>
-                  </details>
-                ))}
-              </div>
-            </div>
-          )}
+          <p className="analysis-caution">A rule match is context for further checking, not a legal finding.</p>
         </section>
 
         <section id="verification" className="analysis-section" aria-labelledby="verification-title">
@@ -206,6 +235,20 @@ export function AnalysisView({ report }: { report: Report }) {
           <p className="analysis-lead">Return to the original wording and follow the source links if you want to check the details yourself.</p>
           <details className="analysis-disclosure"><summary><span><strong>Text examined</strong><small>{report.extractedText.length.toLocaleString('en-IN')} characters</small></span><ChevronRight size={18} aria-hidden="true" /></summary><div className="analysis-disclosure-body"><p className="analysis-original-text">{report.extractedText}</p></div></details>
           <p className="analysis-source-summary">{report.summary.text}</p>
+          {report.knowledgeBaseCitations.length > 0 && (
+            <div className="analysis-reference-group">
+              <h3>Knowledge-base passages <span>{report.knowledgeBaseCitations.length}</span></h3>
+              <p>These are the passages used to match the submitted wording.</p>
+              <div className="analysis-disclosure-list">
+                {report.knowledgeBaseCitations.map((item, index) => (
+                  <details className="analysis-disclosure" key={`${item.id}-${index}`}>
+                    <summary><span><small>{item.issuingAuthority} · {item.sectionOrClause}</small><strong>{item.documentTitle}</strong></span><ChevronRight size={18} aria-hidden="true" /></summary>
+                    <div className="analysis-disclosure-body"><p>{item.keyProvision}</p>{item.url && <a href={item.url} target="_blank" rel="noopener noreferrer">Read the official source <ArrowUpRight size={15} aria-hidden="true" /></a>}</div>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="analysis-reference-group">
             <h3>Sources and official pages</h3>
             {report.sources.length > 0 ? <ul className="analysis-sources">{report.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} <ArrowUpRight size={14} aria-hidden="true" /></a><p>{source.purpose}</p></li>)}</ul> : <p className="analysis-empty">No external source links were included.</p>}
