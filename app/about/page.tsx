@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, Scale, ShieldCheck } from 'lucide-react';
 
 export default function AboutPage() {
   return (
-    <div className="container-page py-14 sm:py-20">
+    <div className="container-page about-page py-14 sm:py-20">
       <div className="max-w-3xl">
         <p className="eyebrow mb-5">About FIN-SIGHT</p>
         <h1 className="display text-5xl sm:text-6xl text-navy">A habit of checking.</h1>

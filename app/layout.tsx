@@ -23,7 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <header className="site-header border-b border-line bg-surface">
           <div className="container-page flex min-h-18 items-center justify-between gap-4">
             <Link href="/" className="brand-lockup flex items-center gap-2 text-navy" aria-label="FIN-SIGHT home">
-              <Image src="/fin-sight-mark.svg" alt="" width={36} height={36} priority />
+              <Image src="/fin-sight-mark-v2.png" alt="" width={42} height={42} priority />
               <span>FIN-SIGHT</span>
             </Link>
             <div className="flex items-center gap-3 sm:gap-6">
