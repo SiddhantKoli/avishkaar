@@ -248,8 +248,8 @@ export function MessageView({ report, onOpenAnalysis }: { report: Report; onOpen
         </div>
 
         {flagged.length > 0 && (
-          <div className="rail-list">
-            <h2>In this message</h2>
+          <details className="rail-list rail-flags">
+            <summary>In this message <span>{flagged.length} {flagged.length === 1 ? 'phrase' : 'phrases'}</span></summary>
             <ul>
               {flagged.map((s) => (
                 <li key={s.key}>
@@ -260,7 +260,7 @@ export function MessageView({ report, onOpenAnalysis }: { report: Report; onOpen
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         )}
 
         {uniqueLaw.length > 0 && (
