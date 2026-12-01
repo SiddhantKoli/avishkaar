@@ -402,10 +402,12 @@ body:has(.landing-hero) .site-header { position: absolute; top: 0; left: 0; righ
 .rail-list li button { display: flex; align-items: center; gap: .6rem; width: 100%; min-width: 0; padding: .5rem .55rem; border: 0; border-radius: 8px; background: transparent; color: var(--ink); text-align: left; font-size: .86rem; cursor: pointer; }
 .rail-list li button:hover { background: var(--soft); }
 .rail-phrase { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rail-flags { padding-block: .55rem; }
+.rail-flags { padding-block: .55rem; border: 2px solid var(--edge); }
 .rail-flags summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; cursor: pointer; color: var(--navy); font-size: .92rem; font-weight: 700; list-style: none; }
 .rail-flags summary::-webkit-details-marker { display: none; }
-.rail-flags summary span { flex: none; color: var(--muted); font-size: .75rem; font-weight: 600; }
+.rail-flags-title { display: inline-flex; align-items: center; gap: .4rem; min-width: 0; }
+.rail-flags-title svg { flex: none; }
+.rail-flags-count { flex: none; color: var(--muted); font-size: .75rem; font-weight: 600; }
 .rail-flags summary::after { content: '+'; color: var(--teal); font-size: 1.2rem; line-height: 1; }
 .rail-flags[open] summary::after { content: '−'; }
 .rail-flags[open] ul { padding-top: .4rem; border-top: 1px solid var(--line); }

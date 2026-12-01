@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Flag, Hand, Scale } from 'lucide-react';
+import { ArrowUpRight, Flag, Hand, MessageSquareText, Scale } from 'lucide-react';
 import type { Report } from '@/lib/schemas/report';
 
 type Note = {
@@ -249,7 +249,10 @@ export function MessageView({ report, onOpenAnalysis }: { report: Report; onOpen
 
         {flagged.length > 0 && (
           <details className="rail-list rail-flags">
-            <summary>In this message <span>{flagged.length} {flagged.length === 1 ? 'phrase' : 'phrases'}</span></summary>
+            <summary>
+              <span className="rail-flags-title"><MessageSquareText size={16} aria-hidden="true" /> In this message</span>
+              <span className="rail-flags-count">{flagged.length} {flagged.length === 1 ? 'phrase' : 'phrases'}</span>
+            </summary>
             <ul>
               {flagged.map((s) => (
                 <li key={s.key}>
