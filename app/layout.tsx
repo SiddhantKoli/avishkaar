@@ -36,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </header>
         <main className="flex-1">{children}</main>
-        <footer className="border-t border-line bg-surface">
+        <footer className="site-footer border-t border-line bg-surface">
           <div className="container-page py-4 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start text-sm text-muted">
             <p className="max-w-4xl">
               FIN-SIGHT is for financial education. It does not provide investment advice, certify a post as safe, or protect against loss.
